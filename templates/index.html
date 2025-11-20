@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hava Durumu Portalı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(120deg, #a1c4fd);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        h1 { color: #333; text-shadow: 1px 1px 2px rgba(255,255,255,0.7); margin-bottom: 30px;}
+
+        .search-box {
+            background: rgb(43, 43, 43);
+            padding: 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+        }
+
+        input[type="text"] {
+            border: none;
+            outline: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            flex-grow: 1;
+            border-radius: 30px;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); background: #00f2fe; }
+
+        .hata-kutu { background: #ff6b6b; color: white; padding: 10px; border-radius: 10px; margin-bottom: 20px; display: inline-block;}
+        
+        .sonuc-karti-buyuk {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            max-width: 400px;
+            margin: 0 auto 50px auto;
+            animation: slideDown 0.5s ease;
+        }
+
+        .populer-baslik { color: #555; margin-bottom: 20px; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px;}
+        
+        .sehirler-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 50px;
+        }
+
+        .sehir-karti {
+            background: white;
+            width: 150px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .sehir-karti:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .sehir-karti h3 { margin: 10px 0 5px 0; font-size: 1.1rem; color: #333; }
+        .sehir-karti .derece { font-size: 1.5rem; font-weight: bold; color: #4facfe; }
+        .sehir-karti .durum { font-size: 0.9rem; color: #777; }
+        .sehir-karti img { width: 60px; height: 60px; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hava Durumu Portalı</h1>
+
+        <form action="/" method="POST" class="search-box">
+            <input type="text" name="sehir" placeholder="Şehir ara... (Örn: Samsun)" required>
+            <button type="submit"><i class="fas fa-search"></i> Ara</button>
+        </form>
+
+        {% if hata %}
+            <div class="hata-kutu">{{ hata }}</div>
+        {% endif %}
+
+        {% if arama_sonucu %}
+            <div class="sonuc-karti-buyuk">
+                <h2>{{ arama_sonucu.sehir }}</h2>
+                <img src="http://openweathermap.org/img/wn/{{ arama_sonucu.ikon }}@4x.png" alt="ikon">
+                <div style="font-size: 3rem; font-weight: bold; color: #333;">{{ arama_sonucu.sicaklik }}°</div>
+                <div style="font-size: 1.2rem; color: #666; text-transform: capitalize;">{{ arama_sonucu.aciklama }}</div>
+            </div>
+        {% endif %}
+
+        <h3 class="populer-baslik">Popüler Şehirler</h3>
+        <div class="sehirler-grid">
+            {% for sehir in populer_sehirler %}
+            <div class="sehir-karti">
+                <h3>{{ sehir.sehir }}</h3>
+                <img src="http://openweathermap.org/img/wn/{{ sehir.ikon }}@2x.png" alt="ikon">
+                <div class="derece">{{ sehir.sicaklik }}°</div>
+                <div class="durum">{{ sehir.aciklama }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
